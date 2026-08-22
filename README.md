@@ -5,6 +5,7 @@
 - [Quasar Alpha](https://openrouter.ai/openrouter/quasar-alpha)
 - [Sonoma Dusk Alpha](https://openrouter.ai/openrouter/sonoma-dusk-alpha)
 - [Pony Alpha](https://openrouter.ai/openrouter/pony-alpha)
+- [Ox Alpha](https://openrouter.ai/stealth/ox-alpha)
 
 ---
 

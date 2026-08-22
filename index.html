@@ -8,9 +8,30 @@
 </head>
 <body>
     <canvas id="simulationCanvas"></canvas>
+    <div id="pixiContainer" style="display: none;"></div>
     <canvas id="statsCanvas"></canvas>
     <canvas id="graphCanvas"></canvas>
+    <header id="topBar">
+        <span id="simTitle">RPSLS SIMULATION</span>
+        <span class="spacer"></span>
+        <button id="playPauseBtn" title="Play / Pause">⏸</button>
+        <label for="speedSelect">Speed:</label>
+        <select id="speedSelect">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+        </select>
+        <label for="engineSelect">Render engine:</label>
+        <select id="engineSelect">
+            <option value="canvas2d">Canvas 2D</option>
+            <option value="pixi" selected>PixiJS Neon (WebGL)</option>
+            <option value="null">None (HTML stats)</option>
+        </select>
+    </header>
+    <div id="nullStats" style="display: none;"></div>
     <div id="sourceLink"><a href="https://github.com/atoomnetmarc/RPSLS-Simulation" target="_blank">Source Code: https://github.com/atoomnetmarc/RPSLS-Simulation</a></div>
-    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pixi.js@8.6.6/dist/pixi.min.js"></script>
+    <script type="module" src="src/main.js"></script>
 </body>
 </html>

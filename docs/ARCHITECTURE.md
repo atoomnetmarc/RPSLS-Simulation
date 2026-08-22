@@ -89,25 +89,59 @@ sequenceDiagram
 
 ## Technical Stack
 
-- **Frontend:** HTML5 Canvas 2D, vanilla JavaScript (ES6+)
-- **Architecture:** Modular functions with separation of concerns
+- **Frontend:** HTML5 Canvas 2D + PixiJS v8 (WebGL/WebGPU), vanilla JavaScript (ES6+)
+- **Architecture:** Headless simulation core with pluggable renderers
 - **Responsive:** JavaScript-based viewport detection with devicePixelRatio for high-DPI
+
+## Simulation / Rendering Separation
+
+The game logic lives in [`src/simulation.js`](../src/simulation.js) as the
+`Simulation` class — completely headless: no DOM, no canvas, no renderer
+references. It owns its own world dimensions and can run in plain Node.js.
+
+Renderers implement a common interface and are hot-swappable at runtime via the
+engine dropdown:
+
+| Renderer | File | Technology |
+|---|---|---|
+| Canvas 2D | `src/renderers/canvas2d.js` | HTML5 Canvas 2D |
+| PixiJS | `src/renderers/pixi.js` | WebGL/WebGPU via PixiJS v8 (`ParticleContainer`, pooled sprites) |
+| None | `src/renderers/null.js` | Draws nothing — proves the core is renderer-independent |
+
+```
+Renderer interface: init() / render(sim) / resize(w, h) / destroy()
+```
+
+Switching engines destroys only the active renderer; the `Simulation`
+instance is untouched, so the game continues exactly where it left off.
+
+## Module Layout
+
+All source files are native ES modules (no bundler required):
+
+- `src/config.js` - CONFIG (derived values computed from base constants), COLORS, TYPES, SYMBOLS, beats, groupColor
+- `src/particles.js` - Particle, ParticleManager (pure logic effects)
+- `src/entity.js` - Entity (pure logic)
+- `src/spatial-hash.js` - SpatialHash uniform grid for O(n) neighbor queries
+- `src/simulation.js` - Simulation (pure logic; uses the spatial hash each frame)
+- `src/renderers/canvas2d.js` - Canvas 2D renderer
+- `src/renderers/pixi.js` - PixiJS WebGL renderer
+- `src/renderers/null.js` - Null renderer (headless mode)
+- `src/ui.js` - Stats panel + oscilloscope graph overlays (Canvas 2D, shared by all engines)
+- `src/main.js` - Bootstrap, main loop, EngineManager (live engine switching)
 
 ## Canvas Management
 
-Three canvases:
-
-1. **Simulation** - Main entity rendering (z-index 3)
+1. **Simulation** - Main entity rendering via active renderer (z-index 3)
 2. **Graph** - Oscilloscope-style population chart (z-index 2)
 3. **Stats** - Real-time statistics panel (z-index 2)
 
 ## Rendering Pipeline
 
-1. `updateEntities()` - Physics, collisions, group dynamics (60 FPS)
-2. `drawEntities()` - Clear simulation canvas, draw entities with health bars
-3. `drawStats()` - Update and render stats panel (4×/second)
-4. `drawGraph()` - Render oscilloscope traces with glow effects (every frame)
-5. ND-filter Overlay - Semi-transparent darkening applied last
+1. `simulation.step()` - Physics, collisions, group dynamics (60 FPS, zero rendering)
+2. `renderer.render(sim)` - Active renderer draws entities, links, particles
+3. `ui.update(sim)` - Stats panel + graph overlays (Canvas 2D)
+4. ND-filter Overlay - Semi-transparent darkening applied last
 
 ## Performance
 

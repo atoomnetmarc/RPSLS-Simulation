@@ -1,0 +1,10 @@
+{
+  "name": "rpsls-simulation",
+  "version": "1.0.0",
+  "description": "Emergent Rock-Paper-Scissors-Lizard-Spock simulation",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}
