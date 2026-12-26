@@ -1,9 +1,9 @@
 /**
  * @file spatial-hash.js
  * @description Uniform-grid spatial hash for fast neighbor queries.
- * Replaces O(n²) pairwise scans with ~O(n) cell-based lookups:
- * entities are bucketed into square cells; a circular query only visits
- * the cells overlapping the query's bounding box.
+ * Uses ~O(n) cell-based lookups instead of O(n²) pairwise scans:
+ * entities are grouped into square cells, and a circular query only visits
+ * the cells that overlap the query's bounding box.
  */
 
 /**

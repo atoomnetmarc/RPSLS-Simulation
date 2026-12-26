@@ -1,6 +1,6 @@
 # Architecture
 
-Technical implementation details of the RPSLS Simulation.
+How the RPSLS Simulation works inside.
 
 ## Core Simulation
 
@@ -16,36 +16,36 @@ Each entity has the following properties:
 
 ### Movement & Physics
 
-- Continuous motion with edge bouncing
-- Soft boundary forces
-- Speed clamping between `CONFIG.TARGET_SPEED` and `CONFIG.MAX_SPEED`
+- Entities move continuously and bounce at the edges
+- Soft forces push entities away from the boundaries
+- Speed stays between `CONFIG.TARGET_SPEED` and `CONFIG.MAX_SPEED`
 
 ### Collision Detection
 
 - Hitbox-based (`CONFIG.HITBOX_RADIUS = 64%` entity radius)
-- Separation correction on collision
-- Velocity bounds checking
+- Overlapping entities are pushed apart
+- Velocity stays within its limits
 
 ### Interaction System
 
 When two entities collide:
 
-1. Check RPSLS rules to determine winner
-2. If winner's group can absorb health → distribute prey's health, prey dies
-3. Otherwise → prey converts to winner's type and joins winner's group
+1. The RPSLS rules decide the winner.
+2. If the winner's group can absorb the prey's health, that health is spread over the group and the prey dies.
+3. Otherwise the prey converts to the winner's type and joins the winner's group.
 
 ### Group Dynamics
 
-- Groups limited to 7 members (split when exceeded)
-- Merging for same-type collisions (≤7 total)
-- Intra-group flocking: alignment, attraction, repulsion
-- Health balancing within groups
-- HSL coloring by groupId for visual distinction
+- A group has at most 7 members and splits when it gets larger
+- Groups of the same type merge when they collide (≤7 total)
+- Members of a group flock together: alignment, attraction, repulsion
+- Members of a group balance their health
+- Each group gets its own HSL color, based on `groupId`
 
 ### Lifespan & Replacement
 
 - Entities age up to `CONFIG.MAX_AGE_SECONDS` (60s)
-- Dead entities replaced with new random spawns
+- A new random entity replaces each dead one
 - Damage cooldown: `CONFIG.DAMAGE_COOLDOWN_FRAMES` (2s)
 
 ## Entity Lifecycle
@@ -95,31 +95,27 @@ sequenceDiagram
 
 ## Simulation / Rendering Separation
 
-The game logic lives in [`src/simulation.js`](../src/simulation.js) as the
-`Simulation` class — completely headless: no DOM, no canvas, no renderer
-references. It owns its own world dimensions and can run in plain Node.js.
+The game logic lives in the `Simulation` class in [`src/simulation.js`](../src/simulation.js). It is completely headless: no DOM, no canvas, no renderer references. It has its own world dimensions and can run in plain Node.js.
 
-Renderers implement a common interface and are hot-swappable at runtime via the
-engine dropdown:
+All renderers share one interface. You can switch between them at runtime with the engine dropdown:
 
 | Renderer | File | Technology |
 |---|---|---|
 | Canvas 2D | `src/renderers/canvas2d.js` | HTML5 Canvas 2D |
 | PixiJS | `src/renderers/pixi.js` | WebGL/WebGPU via PixiJS v8 (`ParticleContainer`, pooled sprites) |
-| None | `src/renderers/null.js` | Draws nothing — proves the core is renderer-independent |
+| None | `src/renderers/null.js` | Draws nothing - proves the core is renderer-independent |
 
 ```
 Renderer interface: init() / render(sim) / resize(w, h) / destroy()
 ```
 
-Switching engines destroys only the active renderer; the `Simulation`
-instance is untouched, so the game continues exactly where it left off.
+Switching engines destroys only the active renderer. The `Simulation` instance stays untouched, so the game continues exactly where it left off.
 
 ## Module Layout
 
 All source files are native ES modules (no bundler required):
 
-- `src/config.js` - CONFIG (derived values computed from base constants), COLORS, TYPES, SYMBOLS, beats, groupColor
+- `src/config.js` - CONFIG (some values are computed from base constants), COLORS, TYPES, SYMBOLS, beats, groupColor
 - `src/particles.js` - Particle, ParticleManager (pure logic effects)
 - `src/entity.js` - Entity (pure logic)
 - `src/spatial-hash.js` - SpatialHash uniform grid for O(n) neighbor queries
@@ -152,10 +148,10 @@ All source files are native ES modules (no bundler required):
 
 ## Error Handling
 
-- Try-catch in UI functions
-- Guards for empty history, division by zero, invalid contexts
-- Input validation with bounds checking
-- Non-negative clamps and safe division
+- UI functions use try-catch
+- Guards catch empty history, division by zero, and invalid contexts
+- Input is checked against its bounds
+- Values are clamped so they never become negative
 
 ## Browser Compatibility
 

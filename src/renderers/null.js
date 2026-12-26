@@ -3,11 +3,10 @@ import { SYMBOLS, TYPES } from "../config.js";
 /**
  * @file renderer-null.js
  * @description Null renderer implementing the Renderer interface.
- * Draws NOTHING to a canvas — instead it proves the simulation core runs
- * entirely without a rendering backend by showing plain, Web 1.0-style
- * LIVE HTML stats (no graph). The simulation keeps running invisibly;
- * switching back to a visual engine restores the view exactly where the
- * simulation state actually is.
+ * Draws NOTHING to a canvas. It shows plain, Web 1.0-style LIVE HTML stats
+ * (no graph), which proves the simulation core runs without a rendering
+ * backend. The simulation keeps running invisibly. When you switch back to a
+ * visual engine, you see the current state of the simulation.
  */
 class NullRenderer {
   constructor() {

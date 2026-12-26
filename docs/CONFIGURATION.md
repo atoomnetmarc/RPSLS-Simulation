@@ -1,8 +1,6 @@
 # Configuration
 
-Customization options for the RPSLS Simulation.
-
-All settings are located in `script.js` within the `CONFIG` and `COLORS` objects.
+These settings customize the RPSLS Simulation. You find them all in `script.js`, in the `CONFIG` and `COLORS` objects.
 
 ## Simulation Physics
 
@@ -134,7 +132,7 @@ CONFIG.GRAPH_GLOW_BLUR = 10; // More intense glow
 
 ## Development Tips
 
-- Use browser DevTools to experiment with values in real-time
-- Test on mobile devices or browser emulation for responsive behavior
-- Check console for warnings if issues occur
-- Frame count available for timing debugging
+- Try out values in real time with the browser DevTools
+- Test the responsive behavior on a mobile device or in browser emulation
+- Check the console for warnings if something goes wrong
+- Use the frame count to debug timing

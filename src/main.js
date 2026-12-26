@@ -14,7 +14,7 @@ import { PixiRenderer } from "./renderers/pixi.js";
  *       init() / render(sim) / resize(w, h) / destroy()
  *   - The engine dropdown swaps the active renderer at runtime. The
  *     Simulation instance is NOT touched, so the game continues exactly
- *     where it left off — proving logic/rendering separation.
+ *     where it left off. This proves that logic and rendering are separate.
  */
 
 const simulationCanvas = document.getElementById("simulationCanvas");
@@ -47,9 +47,9 @@ class EngineManager {
   constructor() {
     this.active = null;
     this.switching = false;
-    // Cached Pixi instance: reused across switches so we never create a
-    // second WebGL context (browsers limit live contexts and will force-
-    // lose old ones, causing "WebGL context was lost" errors).
+    // Cached Pixi instance, reused across switches so there is never a second
+    // WebGL context. Browsers limit the number of live contexts and drop old
+    // ones, which causes "WebGL context was lost" errors.
     this.pixiInstance = null;
   }
 
@@ -133,8 +133,8 @@ class EngineManager {
 const engineManager = new EngineManager();
 
 // Main loop: step the headless simulation, then let the active renderer draw it.
-// Supports pause and fractional/multiplied speed via an accumulator, so 0.5×
-// steps every other frame and 4× steps four times per frame.
+// An accumulator handles pause and speed: 0.5× steps every other frame and
+// 4× steps four times per frame.
 function animate() {
   if (playing) {
     stepAccumulator += speedMultiplier;

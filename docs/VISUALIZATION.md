@@ -1,6 +1,6 @@
 # Visualization
 
-UI, graph, and visual effects documentation for the RPSLS Simulation.
+This page describes the UI, the graph, and the visual effects of the RPSLS Simulation.
 
 ## Real-time Statistics Panel
 
@@ -17,7 +17,7 @@ UI, graph, and visual effects documentation for the RPSLS Simulation.
 
 ### Health Visualization
 
-Dynamic health bars with color coding:
+The color of a health bar shows the health:
 
 - **Green:** >50% health
 - **Yellow:** 25-50% health
@@ -58,28 +58,27 @@ Dynamic health bars with color coding:
 
 ### Particle System
 
-- Configurable limit (`CONFIG.PARTICLE_LIMIT = 300`)
-- Performance optimized
+- `CONFIG.PARTICLE_LIMIT = 300` limits the number of particles, which protects performance
 
 ### Collision Sparks
 
 - Colorful spark particles fly outward on collision
-- Uses mix of both entity group colors
+- Mixes the group colors of both entities
 
 ### Conversion Rings
 
-- Expanding ring effect when prey converts to hunter type
-- Color transition from original to new group color
+- A ring expands when prey converts to the hunter's type
+- Its color goes from the original to the new group color
 
 ### Death Effects
 
-- Implosion particles converging toward center
-- Dramatic disappearance effect
+- Particles implode toward the center
+- Makes the disappearance dramatic
 
 ### Spawn Effects
 
-- Burst particles expanding outward
-- Announces entity arrival
+- Particles burst outward
+- Announces a new entity
 
 ### Motion Trails
 
@@ -89,11 +88,11 @@ Dynamic health bars with color coding:
 
 ### Group Connection Lines
 
-- Tractor beam visualization between same-group entities
+- Lines like tractor beams connect entities of the same group
 - Lines appear between minimum and maximum attraction distance
 - Fixed opacity 0.6
-- Thickness scales inversely with distance
-- Drawn behind entities for proper layering
+- Lines get thinner as the distance grows
+- Drawn behind the entities
 
 ## Layering System
 
@@ -106,14 +105,13 @@ Dynamic health bars with color coding:
 ## ND-Filter Overlay
 
 - **Effect:** Semi-transparent darkening `rgba(0,0,0,0.4)`
-- **Purpose:** Reduces UI prominence
+- **Purpose:** Makes the UI stand out less
 - **Applied to:** Graph and stats panel
 
 ## High-DPI Support
 
-- devicePixelRatio applied to all canvas dimensions
-- `ctx.scale(dpr, dpr)` for crisp rendering
-- Sharp on Retina/4K displays
+- All canvas dimensions use devicePixelRatio
+- `ctx.scale(dpr, dpr)` keeps the image sharp on Retina/4K displays
 
 ## Responsive Design
 

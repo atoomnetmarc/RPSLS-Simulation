@@ -1,24 +1,15 @@
 # RPSLS Simulation
 
-**This animation was created by Vibe-Coding using these AI's**
-
-- [Quasar Alpha](https://openrouter.ai/openrouter/quasar-alpha)
-- [Sonoma Dusk Alpha](https://openrouter.ai/openrouter/sonoma-dusk-alpha)
-- [Pony Alpha](https://openrouter.ai/openrouter/pony-alpha)
-- [Ox Alpha](https://openrouter.ai/stealth/ox-alpha)
-
----
-
 ## What is this?
 
-A mesmerizing, emergent simulation inspired by Rock-Paper-Scissors-Lizard-Spock (RPSLS). Watch as animated emoji entities 🪨📄✂️🦎🖖 flock together, compete, and convert each other based on the classic game rules.
+A simulation based on Rock-Paper-Scissors-Lizard-Spock (RPSLS). Animated emoji entities 🪨📄✂️🦎🖖 flock together, compete, and convert each other by the classic game rules. The group behavior you see is emergent.
 
 ## What you'll see
 
 - **Entities** moving and bouncing with flocking behavior
 - **Collisions** where winners convert losers to their type
 - **Groups** forming, splitting, and competing
-- **Real-time graph** showing population dynamics over time
+- **Real-time graph** showing how the populations change over time
 - **Colorful effects** - sparks, trails, and glowing entities
 
 ## How to run
@@ -27,9 +18,7 @@ A mesmerizing, emergent simulation inspired by Rock-Paper-Scissors-Lizard-Spock 
 
 **Local:**
 
-1. Open `index.html` in any modern browser
-2. The simulation starts automatically
-3. No build tools or installation required
+Open `index.html` in any modern browser. The simulation starts automatically. You do not need build tools or an installation.
 
 ## Documentation
 
@@ -46,6 +35,15 @@ A mesmerizing, emergent simulation inspired by Rock-Paper-Scissors-Lizard-Spock 
 | ✂️ Scissors | Paper, Lizard    |
 | 🦎 Lizard   | Paper, Spock     |
 | 🖖 Spock    | Scissors, Rock   |
+
+## Made with
+
+This animation is made by Vibe-Coding with these AIs:
+
+- [Quasar Alpha](https://openrouter.ai/openrouter/quasar-alpha)
+- [Sonoma Dusk Alpha](https://openrouter.ai/openrouter/sonoma-dusk-alpha)
+- [Pony Alpha](https://openrouter.ai/openrouter/pony-alpha)
+- [Ox Alpha](https://openrouter.ai/stealth/ox-alpha)
 
 ## License
 

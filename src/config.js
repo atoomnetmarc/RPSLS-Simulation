@@ -5,10 +5,10 @@
  * source of truth (e.g. changing ENTITY_RADIUS updates everything).
  */
 
-/** Base entity radius in pixels — drives hitbox, radii and rendering sizes. */
+/** Base entity radius in pixels. Determines the hitbox, radii and rendering sizes. */
 export const ENTITY_RADIUS = 30;
 
-/** Base movement speed in pixels/frame — MAX_SPEED is derived from it. */
+/** Base movement speed in pixels/frame. MAX_SPEED is derived from it. */
 export const INITIAL_SPEED = 2;
 
 /**

@@ -4,7 +4,7 @@ import { CONFIG } from "../config.js";
  * @file renderer-pixi.js
  * @description PixiJS v8 (WebGL/WebGPU) renderer implementing the Renderer interface.
  *
- * Synthwave look & feel — everything Canvas 2D cannot (easily) do:
+ * Synthwave look & feel - everything Canvas 2D cannot (easily) do:
  *   - GPU bloom: pulsing halos rendered through a BlurFilter with additive blending
  *   - Neon VECTOR icons instead of emoji: stroked Graphics shapes per RPSLS type
  *   - Synthwave background: retro sun + scrolling perspective grid
@@ -223,7 +223,7 @@ class PixiRenderer {
    * @param {Simulation} sim - Simulation state
    * @description RenderTexture motion blur: fade the previous frame slightly
    * (erase blend), then stamp the current trail positions into the buffer.
-   * Old positions linger and dim over several frames — smooth smear trails.
+   * Old positions dim over several frames, which gives smooth smear trails.
    */
   syncMotionBlurTrails(sim) {
     const renderer = this.app.renderer;
