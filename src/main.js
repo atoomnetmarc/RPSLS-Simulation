@@ -10,7 +10,7 @@ import { PixiRenderer } from "./renderers/pixi.js";
  *
  * Architecture:
  *   - Simulation (simulation.js) is completely headless: pure game logic.
- *   - Renderers (Canvas2DRenderer, PixiRenderer) implement a common interface:
+ *   - Renderers (Canvas2DRenderer, PixiRenderer, NullRenderer) implement a common interface:
  *       init() / render(sim) / resize(w, h) / destroy()
  *   - The engine dropdown swaps the active renderer at runtime. The
  *     Simulation instance is NOT touched, so the game continues exactly
@@ -36,7 +36,7 @@ let stepAccumulator = 0;
 // The single source of truth for the game state
 const simulation = new Simulation(window.innerWidth, window.innerHeight);
 
-// Canvas2D UI overlays (shared by both engines)
+// Canvas2D UI overlays (hidden for the null renderer)
 const ui = new SimulationUI(statsCanvas, graphCanvas);
 
 /**
@@ -55,7 +55,7 @@ class EngineManager {
 
   /**
    * @method createRenderer
-   * @param {string} name - Renderer identifier ("canvas2d" or "pixi")
+   * @param {string} name - Renderer identifier ("canvas2d", "pixi" or "null")
    * @returns {Promise<Object>} Initialized renderer
    */
   async createRenderer(name) {
@@ -83,7 +83,8 @@ class EngineManager {
   /**
    * @method switchTo
    * @param {string} name - Renderer to switch to
-   * @description Destroys the current renderer and starts the new one.
+   * @description Starts the new renderer, then destroys the previous one.
+   * Pixi is the exception: it is only detached and stays cached.
    * The simulation keeps running untouched — the switch is seamless.
    */
   async switchTo(name) {
@@ -178,7 +179,7 @@ engineSelect.addEventListener("change", (event) => {
   engineManager.switchTo(name);
 });
 
-// Boot: restore the persisted engine (default Canvas2D), then run the loop
+// Boot: restore the persisted engine (default PixiJS), then run the loop
 (async function boot() {
   let savedEngine = "pixi";
   try {

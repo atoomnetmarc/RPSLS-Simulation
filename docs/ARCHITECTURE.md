@@ -10,20 +10,20 @@ Each entity has the following properties:
 
 - **Position & Velocity** - Continuous motion with physics
 - **Type** - Rock 🪨, Paper 📄, Scissors ✂️, Lizard 🦎, or Spock 🖖
-- **Age** - Entities live up to `CONFIG.MAX_AGE_SECONDS` (60s)
-- **Health** - 0-1 range with visual health bars
+- **Age** - An entity dies when its age reaches `CONFIG.MAX_AGE_SECONDS` (60s)
+- **Health** - The part of the lifespan that is left (0-1), shown as a health bar
 - **Group ID** - For flocking and visual coloring
 
 ### Movement & Physics
 
-- Entities move continuously and bounce at the edges
+- Entities move continuously and never leave the world
 - Soft forces push entities away from the boundaries
-- Speed stays between `CONFIG.TARGET_SPEED` and `CONFIG.MAX_SPEED`
+- Entities slower than `CONFIG.TARGET_SPEED` accelerate by 2% per frame. `CONFIG.MAX_SPEED` limits the speed.
 
 ### Collision Detection
 
-- Hitbox-based (`CONFIG.HITBOX_RADIUS = 64%` entity radius)
-- Overlapping entities are pushed apart
+- Hitbox-based: `CONFIG.HITBOX_RADIUS` is 64% of the entity radius
+- Overlapping entities of the same type are pushed apart
 - Velocity stays within its limits
 
 ### Interaction System
@@ -40,12 +40,13 @@ When two entities collide:
 - Groups of the same type merge when they collide (≤7 total)
 - Members of a group flock together: alignment, attraction, repulsion
 - Members of a group balance their health
-- Each group gets its own HSL color, based on `groupId`
+- The HSL color of a group is based on its `groupId`
 
 ### Lifespan & Replacement
 
-- Entities age up to `CONFIG.MAX_AGE_SECONDS` (60s)
+- Entities age every frame. Absorbing prey makes the members of a group younger.
 - A new random entity replaces each dead one
+- When entities of the same type but of different groups collide, both lose 10% of their maximum health
 - Damage cooldown: `CONFIG.DAMAGE_COOLDOWN_FRAMES` (2s)
 
 ## Entity Lifecycle
@@ -91,11 +92,11 @@ sequenceDiagram
 
 - **Frontend:** HTML5 Canvas 2D + PixiJS v8 (WebGL/WebGPU), vanilla JavaScript (ES6+)
 - **Architecture:** Headless simulation core with pluggable renderers
-- **Responsive:** JavaScript-based viewport detection with devicePixelRatio for high-DPI
+- **Responsive:** JavaScript-based viewport detection and CSS media queries. PixiJS uses devicePixelRatio for high-DPI.
 
 ## Simulation / Rendering Separation
 
-The game logic lives in the `Simulation` class in [`src/simulation.js`](../src/simulation.js). It is completely headless: no DOM, no canvas, no renderer references. It has its own world dimensions and can run in plain Node.js.
+The game logic lives in the `Simulation` class in [`src/simulation.js`](../src/simulation.js). It is completely headless: no DOM, no canvas, no renderer references. It has its own world dimensions (`width` and `height`) and can run in plain Node.js.
 
 All renderers share one interface. You can switch between them at runtime with the engine dropdown:
 
@@ -103,13 +104,13 @@ All renderers share one interface. You can switch between them at runtime with t
 |---|---|---|
 | Canvas 2D | `src/renderers/canvas2d.js` | HTML5 Canvas 2D |
 | PixiJS | `src/renderers/pixi.js` | WebGL/WebGPU via PixiJS v8 (`ParticleContainer`, pooled sprites) |
-| None | `src/renderers/null.js` | Draws nothing - proves the core is renderer-independent |
+| None | `src/renderers/null.js` | Shows plain HTML statistics, draws nothing - proves the core is renderer-independent |
 
 ```
 Renderer interface: init() / render(sim) / resize(w, h) / destroy()
 ```
 
-Switching engines destroys only the active renderer. The `Simulation` instance stays untouched, so the game continues exactly where it left off.
+Switching engines replaces only the active renderer. PixiJS stays in memory and is only detached, so there is never a second WebGL context. The `Simulation` instance stays untouched, so the game continues exactly where it left off.
 
 ## Module Layout
 
@@ -118,7 +119,7 @@ All source files are native ES modules (no bundler required):
 - `src/config.js` - CONFIG (some values are computed from base constants), COLORS, TYPES, SYMBOLS, beats, groupColor
 - `src/particles.js` - Particle, ParticleManager (pure logic effects)
 - `src/entity.js` - Entity (pure logic)
-- `src/spatial-hash.js` - SpatialHash uniform grid for O(n) neighbor queries
+- `src/spatial-hash.js` - SpatialHash uniform grid for fast neighbor queries
 - `src/simulation.js` - Simulation (pure logic; uses the spatial hash each frame)
 - `src/renderers/canvas2d.js` - Canvas 2D renderer
 - `src/renderers/pixi.js` - PixiJS WebGL renderer
@@ -128,29 +129,29 @@ All source files are native ES modules (no bundler required):
 
 ## Canvas Management
 
-1. **Simulation** - Main entity rendering via active renderer (z-index 3)
-2. **Graph** - Oscilloscope-style population chart (z-index 2)
-3. **Stats** - Real-time statistics panel (z-index 2)
+1. **Simulation** - Main entity rendering via active renderer. It lies below the graph and the stats: the PixiJS container has z-index 0 and the Canvas 2D canvas is not positioned.
+2. **Graph** - Oscilloscope-style population chart (z-index 1)
+3. **Stats** - Real-time statistics panel (z-index 1)
 
 ## Rendering Pipeline
 
-1. `simulation.step()` - Physics, collisions, group dynamics (60 FPS, zero rendering)
+1. `simulation.step()` - Physics, collisions, group dynamics (zero rendering). At 1× speed it runs once per animation frame.
 2. `renderer.render(sim)` - Active renderer draws entities, links, particles
-3. `ui.update(sim)` - Stats panel + graph overlays (Canvas 2D)
-4. ND-filter Overlay - Semi-transparent darkening applied last
+3. `ui.update(sim)` - Stats panel + graph overlays (Canvas 2D), each finished with a semi-transparent darkening (ND filter)
 
 ## Performance
 
-- **Frame Rate:** 60 FPS simulation, 4 FPS UI updates
-- **Collision Detection:** O(n²) with early exits
+- **Frame Rate:** The loop follows the refresh rate of the display. The simulation counts 60 steps as one second (`CONFIG.FPS`). The graph and the stats panel update every frame.
+- **Collision Detection:** A spatial hash grid limits the distance checks to nearby entities
 - **Memory:** Automatic history pruning (1-minute sliding window)
-- **High-DPI:** devicePixelRatio scaling for Retina/4K displays
+- **High-DPI:** PixiJS scales with devicePixelRatio for Retina/4K displays
 
 ## Error Handling
 
 - UI functions use try-catch
 - Guards catch empty history, division by zero, and invalid contexts
-- Input is checked against its bounds
+- If PixiJS fails at startup, Canvas 2D takes over
+- An unknown saved engine name falls back to PixiJS
 - Values are clamped so they never become negative
 
 ## Browser Compatibility

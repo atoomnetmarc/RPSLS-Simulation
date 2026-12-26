@@ -1,7 +1,7 @@
 import { SYMBOLS, TYPES } from "../config.js";
 
 /**
- * @file renderer-null.js
+ * @file null.js
  * @description Null renderer implementing the Renderer interface.
  * Draws NOTHING to a canvas. It shows plain, Web 1.0-style LIVE HTML stats
  * (no graph), which proves the simulation core runs without a rendering

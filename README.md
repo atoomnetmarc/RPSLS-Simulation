@@ -2,7 +2,7 @@
 
 ## What is this?
 
-A simulation based on Rock-Paper-Scissors-Lizard-Spock (RPSLS). Animated emoji entities 🪨📄✂️🦎🖖 flock together, compete, and convert each other by the classic game rules. The group behavior you see is emergent.
+A simulation based on Rock-Paper-Scissors-Lizard-Spock (RPSLS). Animated entities 🪨📄✂️🦎🖖 flock together, compete, and convert each other by the classic game rules. The group behavior you see is emergent.
 
 ## What you'll see
 
@@ -18,7 +18,10 @@ A simulation based on Rock-Paper-Scissors-Lizard-Spock (RPSLS). Animated emoji e
 
 **Local:**
 
-Open `index.html` in any modern browser. The simulation starts automatically. You do not need build tools or an installation.
+1. Start a web server in the project directory: run `npm start`, or `python3 -m http.server`.
+2. Open the address that the server shows in a modern browser. The simulation starts automatically.
+
+Opening `index.html` directly does not work, because browsers only load ES modules through a web server. You do not need build tools. The browser loads PixiJS from a CDN, so the PixiJS engine needs an internet connection.
 
 ## Documentation
 

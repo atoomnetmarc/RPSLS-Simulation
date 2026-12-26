@@ -34,12 +34,9 @@ export const CONFIG = {
   EDGE_FORCE: 0.05,
 
   // UI and visualization settings
-  STATS_UPDATE_INTERVAL: 15,
-  GRAPH_UPDATE_INTERVAL: 15,
   TIME_WINDOW_SECONDS: 60,
   GRAPH_DEFAULT_MAX_Y: 30,
   GRAPH_GLOW_BLUR: 6,
-  ND_FILTER_OPACITY: 0.4,
 
   // Responsive breakpoints and percentages
   MOBILE_BREAKPOINT: 768,
@@ -50,6 +47,12 @@ export const CONFIG = {
   STATS_MOBILE_HEIGHT_PCT: 0.25,
   STATS_MOBILE_WIDTH_PCT: 0.9,
   GRAPH_MOBILE_WIDTH_PCT: 0.95,
+  ICON_DESKTOP_SIZE: 16,
+  ICON_MOBILE_SIZE: 18,
+  ICON_VERY_SMALL_SIZE: 14,
+  FONT_DESKTOP_SIZE: 10,
+  FONT_MOBILE_SIZE: 12,
+  FONT_VERY_SMALL_SIZE: 10,
 
   // Visual Effects - Particle system settings
   PARTICLE_LIMIT: 300,

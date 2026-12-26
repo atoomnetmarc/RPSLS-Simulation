@@ -1,7 +1,7 @@
 import { COLORS, CONFIG, SYMBOLS, groupColor } from "../config.js";
 
 /**
- * @file renderer-canvas2d.js
+ * @file canvas2d.js
  * @description Canvas2D renderer implementing the Renderer interface.
  * Draws the simulation state (entities, trails, group links, particles)
  * onto a 2D canvas. Pure presentation — contains no game logic.

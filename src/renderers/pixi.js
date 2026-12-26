@@ -1,13 +1,13 @@
 import { CONFIG } from "../config.js";
 
 /**
- * @file renderer-pixi.js
+ * @file pixi.js
  * @description PixiJS v8 (WebGL/WebGPU) renderer implementing the Renderer interface.
  *
  * Synthwave look & feel - everything Canvas 2D cannot (easily) do:
  *   - GPU bloom: pulsing halos rendered through a BlurFilter with additive blending
  *   - Neon VECTOR icons instead of emoji: stroked Graphics shapes per RPSLS type
- *   - Synthwave background: retro sun + scrolling perspective grid
+ *   - Synthwave background: a plain dark purple night sky
  *   - Motion-blur trails via a RenderTexture that is faded each frame (the
  *     previous frame bleeds through, creating filmic smear trails)
  *   - Additive blend particles in ParticleContainers (single draw call)
